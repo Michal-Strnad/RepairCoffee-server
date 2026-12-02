@@ -12,4 +12,30 @@ async function createRequest(requestData) {
     return {status: 200, message: `Repair request ${requestData.name} has been created`};
 }
 
-module.exports = { createRequest };
+async function getRequests(requestData) {
+    if(requestData.typeOfRequests === "myRequests") {
+        const [requests] = await db.promise().execute(
+            "SELECT * FROM repair_requests WHERE idUser = ?",
+            [requestData.idUser]
+        );
+        if(requests.length === 0) {
+            return {status: 200, message: "You have no repair requests"};
+        }
+        return requests;
+    }
+    if(requestData.typeOfRequests === "assignedToMe") {
+        const [requests] = await db.promise().execute(
+            "SELECT * FROM repair_requests WHERE idVolunteer = ?",
+            [requestData.idUser]
+        );
+        if(requests.length === 0) {
+            return {status: 200, message: "You have no assigned repair requests"};
+        }
+        return requests;
+    }
+}
+
+module.exports = {
+    createRequest,
+    getRequests
+ };
