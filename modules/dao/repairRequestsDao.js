@@ -2,7 +2,7 @@ const db = require("../db");
 const writeLog = require("../writeLog");
 
 async function createRequest(requestData) {
-    const requestStatus = "pending"; //default status
+    const requestStatus = "planned"; //default status
     const closeDate = "-"; //default closeDate - není uzavřený
     const [newRequest] = await db.promise().execute(
         "INSERT INTO repair_requests (idUser, idVolunteer, name, category, description, picture, email, phone, creationDate, requestStatus, closeDate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
@@ -30,6 +30,13 @@ async function getRequests(requestData) {
         );
         if(requests.length === 0) {
             return {status: 200, message: "You have no assigned repair requests"};
+        }
+        for(let i = 0; i < requests.length; i++) {
+            const [creator] = await db.promise().execute(
+                "SELECT id, name, role, email, picture FROM users WHERE id = ?",
+                [requests[i].idUser]
+            );
+            requests[i].creator = creator[0];
         }
         return requests;
     }
