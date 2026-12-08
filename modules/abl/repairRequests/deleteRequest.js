@@ -55,11 +55,11 @@ async function deleteRequestAbl(req, res) {
     }
 
     const valid = validate(requestData);
-        if(!valid) {
-            return res.status(400).json({error: "Invalid data", details: validate.errors});
-        }
+    if(!valid) {
+        return res.status(400).json({error: "Invalid data", details: validate.errors});
+    }
         
-    const result = repairRequestsDao.deleteRequest(requestData);
+    const result = await repairRequestsDao.deleteRequest(requestData);
     res.json(result);
 
 }

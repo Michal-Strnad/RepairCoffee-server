@@ -1,5 +1,85 @@
-//volunteer upravuje request, ktery obdrzel
+const Ajv = require("ajv")
+const ajv = new Ajv();
+const db = require("../../db")
+const writeLog = require("../../writeLog");
+const repairRequestsDao = require("../../dao/repairRequestsDao");
+
+const requestSchema = {
+    type: "object",
+    properties: {
+        idRequest: {type: "string"},
+        idVolunteer: {type: ["number", "null"]},
+        requestStatus: {type: "string"},
+        closeDate: {type: "string"}
+    },
+    required: ["idRequest", "idVolunteer", "requestStatus", "closeDate"]
+
+}
+const validate = ajv.compile(requestSchema)
+
 async function updateRequestAbl(req, res) {
+
+    const idUser = req.user.id;
+    const idRequest = req.body.idRequest;
+    const requestStatus = req.body.requestStatus;
+    let idVolunteer = null
+    let closeDate = '-';
+
+    const [existingVolunteer] = await db.promise().execute(
+        "SELECT id, name, role, email, picture, google_sub, user_password FROM users WHERE id = ?",
+        [idUser]
+    );
+    const volunteer = existingVolunteer[0];
+    //zjistit, zda je uzivatel volunteer nebo admin (admin je vys nez volunteer)
+    if((volunteer.role !== 'volunteer') && (volunteer.role !== 'admin')) {
+        return res.status(400).json({ message: "You must be volunteer to perform this command!" })
+    }
+
+
+    const [existingRequest] = await db.promise().execute(
+        "SELECT id, idUser, idVolunteer, name, category, description, picture, email, phone, creationDate, requestStatus, closeDate FROM repair_requests WHERE id = ?",
+        [idRequest]
+    );
+    //kontrola existence requestu
+    if(existingRequest.length === 0) {
+        return res.status(400).json({message: `Request with ID ${idRequest} not found`});
+    }
+    const request = existingRequest[0];
+
+    //konstrola, zda je request public nebo mnou prevzaty
+    if((request.requestStatus !== 'public') && (request.idVolunteer !== idUser)) {
+        return res.status(400).json({message: `Request is not public, you cannot claim already claimed requests.`});
+    }
+
+    //kontrola, zda je zadan akceptovatelny status
+    if(requestStatus !== 'public' && requestStatus !== 'planned' && requestStatus !== 'closed') {
+        return res.status(400).json({message: "Invalid status. Can be just public, planned or closed"});
+    }
+
+    //pokud je pozadavek uzavreny, pridej closing datum
+    if(requestStatus === 'closed') {
+        closeDate = new Date().toLocaleString("cs-CZ", { timeZone: "Europe/Prague" });
+    }
+    //pokud neni pozadovany status public, idVolunteer je vzdy prirazeno
+    if(requestStatus !== 'public') {
+        idVolunteer = idUser
+    }
+
+
+    const requestData = {
+        idRequest: idRequest,
+        idVolunteer: idVolunteer,
+        requestStatus: requestStatus,
+        closeDate: closeDate
+    }
+
+    const valid = validate(requestData);
+    if(!valid) {
+        return res.status(400).json({error: "Invalid data", details: validate.errors});
+    }
+
+    const result = await repairRequestsDao.updateRequest(requestData);
+    res.json(result);
 
 }
 

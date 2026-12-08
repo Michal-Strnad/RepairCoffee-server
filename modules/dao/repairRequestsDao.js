@@ -42,7 +42,17 @@ async function getRequests(requestData) {
         return requests;
     }
 }
-function deleteRequest(requestData) {
+
+async function updateRequest(requestData) {
+    await db.promise().execute(
+        "UPDATE repair_requests SET idVolunteer = ?, requestStatus = ?, closeDate = ? WHERE id = ?",
+        [requestData.idVolunteer, requestData.requestStatus, requestData.closeDate, requestData.idRequest]
+    );
+    writeLog(`Request ${requestData.idRequest} was updated to ${requestData.requestStatus} by user with ID ${requestData.idVolunteer}`);
+    return {status: 200, message: "Request was updated"}
+}
+
+async function deleteRequest(requestData) {
     db.promise().execute(
         "DELETE FROM repair_requests WHERE id = ?",
         [requestData.idRequest]
@@ -54,5 +64,6 @@ function deleteRequest(requestData) {
 module.exports = {
     createRequest,
     getRequests,
+    updateRequest,
     deleteRequest
  };
