@@ -38,7 +38,7 @@ async function updateRoleAbl(req, res) {
 
         //zjistit, zda je uzivatel admin
         if(adminUser.role != 'admin') {
-            return res.status(500).json({ message: "You are not admin to perform this command" })
+            return res.status(400).json({ message: "You are not admin to perform this command" })
         }
         //zjistit, zda je zadana spravna role
         if(role !== 'user' && role !== 'volunteer' && role !== 'admin') {

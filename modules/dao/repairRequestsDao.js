@@ -2,11 +2,12 @@ const db = require("../db");
 const writeLog = require("../writeLog");
 
 async function createRequest(requestData) {
-    const requestStatus = "planned"; //default status
+    const requestStatus = "public"; //default status
     const closeDate = "-"; //default closeDate - není uzavřený
+    const idVolunteer = null; //default volunteer - není přiřazený
     const [newRequest] = await db.promise().execute(
         "INSERT INTO repair_requests (idUser, idVolunteer, name, category, description, picture, email, phone, creationDate, requestStatus, closeDate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        [requestData.idUser, requestData.idVolunteer, requestData.name, requestData.category, requestData.description, requestData.picture, requestData.email, requestData.phone, requestData.creationDate, requestStatus, closeDate]
+        [requestData.idUser, idVolunteer, requestData.name, requestData.category, requestData.description, requestData.picture, requestData.email, requestData.phone, requestData.creationDate, requestStatus, closeDate]
     );
     writeLog(`User ${requestData.idUser} created a repair request ${newRequest.insertId} ${requestData.name} for volunteer ${requestData.idVolunteer}`);
     return {status: 200, message: `Repair request ${requestData.name} has been created`};
@@ -41,8 +42,17 @@ async function getRequests(requestData) {
         return requests;
     }
 }
+function deleteRequest(requestData) {
+    db.promise().execute(
+        "DELETE FROM repair_requests WHERE id = ?",
+        [requestData.idRequest]
+    );
+    writeLog(`User ${requestData.idUser} deleted the request ${requestData.idRequest}.`)
+    return {status: 200, message: "Request was deleted"};
+}
 
 module.exports = {
     createRequest,
-    getRequests
+    getRequests,
+    deleteRequest
  };
