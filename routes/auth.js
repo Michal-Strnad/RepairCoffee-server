@@ -178,7 +178,7 @@ router.post("/register", async (req, res) => {
         res.json({ token, user: {
             id: result.insertId,
             name,
-            role: result.role,
+            role: "user",
             email
         } });
 
