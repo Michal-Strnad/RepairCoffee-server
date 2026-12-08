@@ -19,7 +19,9 @@ app.use(express.json());
 //middleware pro povoleni CORS
 const allowedOrigins = [
   'http://localhost:3000',
-  'http://localhost:5173'
+  'http://localhost:5173',
+  'http://192.168.1.2:5173',
+  'http://90.179.2.246:5173'
 ]
 app.use(cors({
     origin: process.env.REACT_URL || allowedOrigins, //Povoleni pristupu z reactu (zablokovane jsou vsechny ostatni pristupy, takze node je plne oddelen od zbytku site)

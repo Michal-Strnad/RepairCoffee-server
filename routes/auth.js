@@ -170,7 +170,7 @@ router.post("/register", async (req, res) => {
         const token = jwt.sign({
             id: result.insertId,
             name,
-            role: result.role,
+            role: "user",
             email
         }, process.env.JWT_SECRET, { expiresIn: "1h" });
 
