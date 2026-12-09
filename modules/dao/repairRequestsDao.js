@@ -6,10 +6,10 @@ async function createRequest(requestData) {
     const closeDate = "-"; //default closeDate - není uzavřený
     const idVolunteer = null; //default volunteer - není přiřazený
     const [newRequest] = await db.promise().execute(
-        "INSERT INTO repair_requests (idUser, idVolunteer, name, category, description, picture, email, phone, creationDate, requestStatus, closeDate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        [requestData.idUser, idVolunteer, requestData.name, requestData.category, requestData.description, requestData.picture, requestData.email, requestData.phone, requestData.creationDate, requestStatus, closeDate]
+        "INSERT INTO repair_requests (idUser, userName, idVolunteer, name, category, description, picture, email, phone, creationDate, requestStatus, closeDate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        [requestData.idUser, requestData.userName, idVolunteer, requestData.name, requestData.category, requestData.description, requestData.picture, requestData.email, requestData.phone, requestData.creationDate, requestStatus, closeDate]
     );
-    writeLog(`User ${requestData.idUser} created a repair request ${newRequest.insertId} ${requestData.name} for volunteer ${requestData.idVolunteer}`);
+    writeLog(`User ${requestData.idUser} ${requestData.userName} created a repair request ${newRequest.insertId} ${requestData.name} for volunteer ${requestData.idVolunteer}`);
     return {status: 200, message: `Repair request ${requestData.name} has been created`};
 }
 

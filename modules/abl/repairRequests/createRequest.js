@@ -8,6 +8,7 @@ const requestSchema = {
     type: "object",
     properties: {
         idUser: {type: "number"}, //od koho
+        userName: {type: "string"}, //od koho
         name: {type: "string"}, //nazev pozadavku
         description: {type: "string"}, //popis pozdavku
         picture: {type: "string"}, //odkaz na obrazek > automaticky pridan po nahrani na strane frontendu
@@ -21,6 +22,7 @@ const validate = ajv.compile(requestSchema)
 async function createRequestAbl(req, res) {
 
     const idUser = req.user.id;
+    const userName = req.user.name;
     const name = req.body.name;
     const category = req.body.category;
     const description = req.body.description;
@@ -31,6 +33,7 @@ async function createRequestAbl(req, res) {
 
     const requestData = {
         idUser: idUser,
+        userName: userName,
         name: name,
         category: category,
         description: description,
