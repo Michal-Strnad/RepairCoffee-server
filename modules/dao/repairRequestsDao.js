@@ -41,6 +41,16 @@ async function getRequests(requestData) {
         }
         return requests;
     }
+    if(requestData.typeOfRequests === "public") {
+        const [requests] = await db.promise().execute(
+            "SELECT * FROM repair_requests WHERE requestStatus = ?",
+            ['public']
+        );
+        if(requests.length === 0) {
+            return {status: 200, message: "No repair requests available."};
+        }
+        return requests;
+    }
 }
 
 async function updateRequest(requestData) {
