@@ -7,7 +7,7 @@ const writeLog = require("../../writeLog");
 const requestSchema = {
     type: "object",
     properties: {
-        userId: {type: "number"},
+        userId: {type: "string"},
         role: {type: "string"}
     },
     required: ["userId", "role"]

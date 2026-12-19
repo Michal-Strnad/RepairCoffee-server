@@ -102,6 +102,42 @@ async function updateRole(updateData) {
         [updateData.role, updateData.userId]
     );
     writeLog(`Administrator ${updateData.name} with ID ${updateData.id} updated the role to ${updateData.role} to user ${updateData.userName} with ID ${updateData.userId}`)
+    
+    //pokud zmenim roli na volunteer, musim zjistit, zda existuje profil pro volunteera a pripadne ho vytvorit
+    //Pokud volunteer profil existuje, jen ho prepnu na enabled
+    if(updateData.role === "volunteer") {
+        const [existingVolunteer] = await db.promise().execute(
+            "SELECT id, idVolunteer FROM volunteer WHERE idVolunteer = ?",
+            [updateData.userId]
+        );
+        if(existingVolunteer.length === 0) {
+            await db.promise().execute(
+                "INSERT INTO volunteer (idVolunteer, enabled, category, description) VALUES (?, ?, ?, ?)",
+                [updateData.userId, true, "manuallyUpdated", "manuallyUpdated"]
+            )
+        }
+        if(existingVolunteer) {
+            await db.promise().execute(
+                "UPDATE volunteer SET enabled = ? WHERE id = ?",
+                [true, updateData.userId]
+            )
+        }
+    }
+    //pokud zmenim roli na user, musi se zrusit ucet volunteera
+    if(updateData.role === "user") {
+        const [existingVolunteer] = await db.promise().execute(
+            "SELECT id, idVolunteer FROM volunteer WHERE idVolunteer = ?",
+            [updateData.userId]
+        );
+        if(existingVolunteer) {
+            await db.promise().execute(
+                "DELETE FROM volunteer WHERE idVolunteer = ?",
+                [updateData.userId]
+            )
+        }
+    }
+    
+    
     return {status: 200, message: `Role for ${updateData.userName} with ID ${updateData.userId} has been changed to ${updateData.role}`};
 }
 
