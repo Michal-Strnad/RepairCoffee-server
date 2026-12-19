@@ -123,8 +123,9 @@ async function updateRole(updateData) {
             )
         }
     }
-    //pokud zmenim roli na user, musi se zrusit ucet volunteera
+    //pokud zmenim roli na user, musi se zrusit ucet volunteera a zmenit prevzdate pozadavky na public
     if(updateData.role === "user") {
+        //delete volunteer profile
         const [existingVolunteer] = await db.promise().execute(
             "SELECT id, idVolunteer FROM volunteer WHERE idVolunteer = ?",
             [updateData.userId]
@@ -135,6 +136,11 @@ async function updateRole(updateData) {
                 [updateData.userId]
             )
         }
+        //change requests to public
+        await db.promise().execute(
+            "UPDATE repair_requests SET requestStatus = ?, idVolunteer = ? WHERE requestStatus = ? AND idVolunteer = ?",
+            ["public", null, "planned", updateData.userId]
+        )
     }
     
     
