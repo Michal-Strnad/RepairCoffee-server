@@ -4,22 +4,26 @@ const ajv = new Ajv();
 const userSettingsDao = require("../../dao/userSettingsDao");
 const writeLog = require("../../writeLog");
 
-const updateSchema = {
+const requestSchema = {
     type: "object",
     properties: {
-        id: {type: "number"},
-        name: {type: "string"},
         userId: {type: "number"},
-        userName: {type: "string"},
         role: {type: "string"}
     },
-    required: ["id", "name", "userId", "userName", "role"]
+    required: ["userId", "role"]
 };
 
-const validate = ajv.compile(updateSchema);
+const validate = ajv.compile(requestSchema);
 
 async function updateRoleAbl(req, res) {
     try {
+
+        //kontrola, zda jsou data z frontendu ve spravnem formatu
+        const valid = validate(req.body);
+        if(!valid) {
+            return res.status(400).json({error: "Invalid data", details: validate.errors});
+        }
+
         const id = req.user.id;
         const name = req.user.name;
         const userId = req.body.userId;
@@ -60,12 +64,6 @@ async function updateRoleAbl(req, res) {
             userId: updatedUser.id,
             userName: updatedUser.name,
             role: role
-        }
-
-        //kontrola, zda jsou data ve spravnem formatu
-        const valid = validate(updateData);
-        if(!valid) {
-            return res.status(400).json({error: "Invalid data", details: validate.errors});
         }
 
         //odeslani dat do userSettingsDao

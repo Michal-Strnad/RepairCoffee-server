@@ -2,31 +2,30 @@ const Ajv = require("ajv")
 const ajv = new Ajv();
 const userSettingsDao = require("../../dao/userSettingsDao");
 
-const updateSchema = {
+const requestSchema = {
     type: "object",
     properties: {
-        id: {type: "number"},
-        name: {type: "string"},
         newName: {type: "string"}
     },
-    required: ["id", "name", "newName"]
+    required: ["newName"]
 }
 
-const validate = ajv.compile(updateSchema);
+const validate = ajv.compile(requestSchema);
 
 async function updateNameAbl(req, res) {
     try {
+
+        //kontrola, zda jsou data z frontendu ve spravnem formatu
+        const valid = validate(req.body);
+        if(!valid) {
+            return res.status(400).json({error: "Invalid data", details: validate.errors});
+        }
+
         //Sestaveni updateData
         const updateData = {};
         updateData.id = req.user.id;
         updateData.name = req.user.name;
         updateData.newName = req.body.newName
-    
-        //kontrola, zda jsou data pozadavku ve validnim formatu
-        const valid = validate(updateData);
-        if(!valid) {
-            return res.status(400).json({error: "Invalid data", details: validate.errors});
-        }
     
         //zavolani funkce v userSettingsDao update jmena v databazi a vygenerovani response + noveho JWT tokenu
         const result = await userSettingsDao.updateName(updateData);

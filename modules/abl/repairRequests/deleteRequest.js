@@ -7,15 +7,20 @@ const repairRequestsDao = require("../../dao/repairRequestsDao");
 const requestSchema = {
     type: "object",
     properties: {
-        idRequest: {type: "string"},
-        idUser: {type: "number"}
+        idRequest: {type: "string"}
     },
-    required: ["idRequest", "idUser"]
+    required: ["idRequest"]
 
 }
 const validate = ajv.compile(requestSchema)
 
 async function deleteRequestAbl(req, res) {
+
+    //kontrola, zda jsou data z frontendu ve spravnem formatu
+    const valid = validate(req.body);
+    if(!valid) {
+        return res.status(400).json({error: "Invalid data", details: validate.errors});
+    }
 
     const idRequest = req.body.idRequest;
     const idUser = req.user.id;
@@ -52,11 +57,6 @@ async function deleteRequestAbl(req, res) {
     const requestData = {
         idRequest: idRequest,
         idUser: idUser
-    }
-
-    const valid = validate(requestData);
-    if(!valid) {
-        return res.status(400).json({error: "Invalid data", details: validate.errors});
     }
         
     const result = await repairRequestsDao.deleteRequest(requestData);

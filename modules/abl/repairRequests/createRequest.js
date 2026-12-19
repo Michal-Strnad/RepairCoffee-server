@@ -7,19 +7,25 @@ const repairRequestsDao = require("../../dao/repairRequestsDao");
 const requestSchema = {
     type: "object",
     properties: {
-        idUser: {type: "number"}, //od koho
-        userName: {type: "string"}, //od koho
         name: {type: "string"}, //nazev pozadavku
+        category: {type: "string"}, //kategorie pozadavku
         description: {type: "string"}, //popis pozdavku
         picture: {type: "string"}, //odkaz na obrazek > automaticky pridan po nahrani na strane frontendu
-        creationDate: {type: "string"} //datum vytvoreni pozadavku
+        email: {type: "string"},
+        phone: {type: "string"}
     },
-    required: ["idUser", "name", "description", "picture", "creationDate"]
+    required: ["name", "category", "description", "picture", "email", "phone"]
 
 }
 const validate = ajv.compile(requestSchema)
 
 async function createRequestAbl(req, res) {
+
+    //kontrola, zda jsou data z frontendu ve spravnem formatu
+    const valid = validate(req.body);
+    if(!valid) {
+        return res.status(400).json({error: "Invalid data", details: validate.errors});
+    }
 
     const idUser = req.user.id;
     const userName = req.user.name;
@@ -42,11 +48,6 @@ async function createRequestAbl(req, res) {
         phone: phone,
         creationDate: creationDate
     }
-
-    const valid = validate(requestData);
-        if(!valid) {
-            return res.status(400).json({error: "Invalid data", details: validate.errors});
-        }
 
     const result = await repairRequestsDao.createRequest(requestData);
     res.json(result);

@@ -2,21 +2,25 @@ const Ajv = require("ajv")
 const ajv = new Ajv();
 const userSettingsDao = require("../../dao/userSettingsDao");
 
-const updateSchema = {
+const requestSchema = {
     type: "object",
     properties: {
-        id: {type: "number"},
-        name: {type: "string"},
         newPassword: {type: "string"},
         newPasswordRetype: {type: "string"}
     },
-    required: ["id", "name", "newPassword", "newPasswordRetype"]
+    required: ["newPassword", "newPasswordRetype"]
 };
 
-const validate = ajv.compile(updateSchema);
+const validate = ajv.compile(requestSchema);
 
 async function updatePasswordAbl(req, res) {
     try {
+        //kontrola, zda jsou data z frontendu ve spravnem formatu
+        const valid = validate(req.body);
+        if(!valid) {
+            return res.status(400).json({error: "Invalid data", details: validate.errors});
+        }
+
         //Pozadavek
         const updateData = {};
         updateData.id = req.user.id;
@@ -24,11 +28,6 @@ async function updatePasswordAbl(req, res) {
         updateData.newPassword = req.body.newPassword;
         updateData.newPasswordRetype = req.body.newPasswordRetype;
 
-        //kontrola, zda jsou data v odpovidajicim formatu
-        const valid = validate(updateData);
-        if(!valid) {
-            return res.status(400).json({error: "Invalid data", details: validate.errors});
-        }
         //kontrola, zda se hesla shoduji
         if(updateData.newPassword != updateData.newPasswordRetype) {
             return res.status(400).json({error: "Passwords do not match"});

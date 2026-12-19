@@ -8,16 +8,20 @@ const requestSchema = {
     type: "object",
     properties: {
         idRequest: {type: "string"},
-        idVolunteer: {type: ["number", "null"]},
         requestStatus: {type: "string"},
-        closeDate: {type: "string"}
     },
-    required: ["idRequest", "idVolunteer", "requestStatus", "closeDate"]
+    required: ["idRequest", "requestStatus"]
 
 }
 const validate = ajv.compile(requestSchema)
 
 async function updateRequestAbl(req, res) {
+
+    //kontrola, zda jsou data z frontendu ve spravnem formatu
+    const valid = validate(req.body);
+    if(!valid) {
+        return res.status(400).json({error: "Invalid data", details: validate.errors});
+    }
 
     const idUser = req.user.id;
     const idRequest = req.body.idRequest;
@@ -71,11 +75,6 @@ async function updateRequestAbl(req, res) {
         idVolunteer: idVolunteer,
         requestStatus: requestStatus,
         closeDate: closeDate
-    }
-
-    const valid = validate(requestData);
-    if(!valid) {
-        return res.status(400).json({error: "Invalid data", details: validate.errors});
     }
 
     const result = await repairRequestsDao.updateRequest(requestData);
