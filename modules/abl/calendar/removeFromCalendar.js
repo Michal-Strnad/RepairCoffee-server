@@ -40,7 +40,7 @@ async function removeFromCalendarAbl(req, res) {
         "SELECT * FROM volunteer WHERE = idVolunteer",
         [req.user.id]
     )
-    const idVolunteer = existingVolunteer[0];
+    const idVolunteer = existingVolunteer[0].id;
 
     if(date.idVolunteer !== idVolunteer) {
         return res.status(400).json({message: "You can only change your own calendar"})

@@ -24,11 +24,14 @@ async function planCalendarAbl(req, res) {
          return res.status(400).json({error: "Invalid data", details: validate.errors});
      }
 
-    const idVolunteer = req.user.id;
     const idRequest = req.body.idRequest;
     const startDate = req.body.startDate;
     const finishDate = req.body.finishDate;
-
+    const[existingVolunteer] = await db.promise().execute(
+        "SELECT * FROM volunteer WHERE = idVolunteer",
+        [req.user.id]
+    )
+    const idVolunteer = existingVolunteer[0].id;
 
     //Kontrola, zda se cas neprekryva s jinym casem
     async function isTimeSlotAvailable(startDate, finishDate) {
