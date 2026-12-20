@@ -3,6 +3,8 @@
 const Ajv = require("ajv");
 const ajv = new Ajv();
 const volunteerProfilesDao = require("../../dao/volunteerProfilesDao")
+const db = require("../../db")
+const writeLog = require("../../writeLog");
 
 const requestSchema = {
     type: "object",
@@ -40,6 +42,7 @@ async function updateProfileAbl(req, res) {
     }
 
     const result = await volunteerProfilesDao.updateProfile(requestData);
+    writeLog(`${req.user.id} ${req.user.name}: updated a volunteer profile.`)
     res.json(result);
 }
 

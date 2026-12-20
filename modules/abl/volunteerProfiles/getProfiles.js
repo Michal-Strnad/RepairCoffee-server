@@ -1,5 +1,4 @@
 const volunteerProfilesDao = require("../../dao/volunteerProfilesDao");
-const db = require("../../db");
 
 async function getProfilesAbl(req, res) {
     

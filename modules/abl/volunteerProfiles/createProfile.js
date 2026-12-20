@@ -2,6 +2,8 @@
 
 const Ajv = require("ajv");
 const ajv = new Ajv();
+const db = require("../../db")
+const writeLog = require("../../writeLog");
 const volunteerProfilesDao = require("../../dao/volunteerProfilesDao")
 
 const requestSchema = {
@@ -48,6 +50,7 @@ async function createProfileAbl(req, res) {
     }
 
     const result = await volunteerProfilesDao.createProfile(requestData);
+    writeLog(`${req.user.id} ${req.user.name}: created a volunteer profile.`)
     res.json(result);
 }
 

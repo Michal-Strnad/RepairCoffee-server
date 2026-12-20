@@ -9,7 +9,6 @@ async function createRequest(requestData) {
         "INSERT INTO repair_requests (idUser, userName, idVolunteer, name, category, description, picture, email, phone, creationDate, requestStatus, closeDate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         [requestData.idUser, requestData.userName, idVolunteer, requestData.name, requestData.category, requestData.description, requestData.picture, requestData.email, requestData.phone, requestData.creationDate, requestStatus, closeDate]
     );
-    writeLog(`User ${requestData.idUser} ${requestData.userName} created a repair request ${newRequest.insertId} ${requestData.name} for volunteer ${requestData.idVolunteer}`);
     return {status: 200, message: `Repair request ${requestData.name} has been created`};
 }
 
@@ -65,7 +64,6 @@ async function updateRequest(requestData) {
             [requestData.idRequest]
         )
     }
-    writeLog(`Request ${requestData.idRequest} was updated to ${requestData.requestStatus} by user with ID ${requestData.idVolunteer}`);
     return {status: 200, message: "Request was updated"}
 }
 
@@ -74,7 +72,6 @@ async function deleteRequest(requestData) {
         "DELETE FROM repair_requests WHERE id = ?",
         [requestData.idRequest]
     );
-    writeLog(`User ${requestData.idUser} deleted the request ${requestData.idRequest}.`)
     return {status: 200, message: "Request was deleted"};
 }
 

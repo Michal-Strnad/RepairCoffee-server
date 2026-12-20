@@ -78,6 +78,7 @@ async function updateRequestAbl(req, res) {
     }
 
     const result = await repairRequestsDao.updateRequest(requestData);
+    writeLog(`${req.user.id} ${res.user.name}: Request ${idRequest} was updated to ${requestStatus}`);
     res.json(result);
 
 }

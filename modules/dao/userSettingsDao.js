@@ -101,7 +101,6 @@ async function updateRole(updateData) {
         "UPDATE users SET role = ? WHERE id = ?",
         [updateData.role, updateData.userId]
     );
-    writeLog(`Administrator ${updateData.name} with ID ${updateData.id} updated the role to ${updateData.role} to user ${updateData.userName} with ID ${updateData.userId}`)
     
     //pokud zmenim roli na volunteer, musim zjistit, zda existuje profil pro volunteera a pripadne ho vytvorit
     //Pokud volunteer profil existuje, jen ho prepnu na enabled

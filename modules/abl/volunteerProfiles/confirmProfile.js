@@ -1,5 +1,7 @@
 const Ajv = require("ajv");
 const ajv = new Ajv();
+const db = require("../../db")
+const writeLog = require("../../writeLog");
 const volunteerProfilesDao = require("../../dao/volunteerProfilesDao")
 
 const requestSchema = {
@@ -52,6 +54,7 @@ async function confirmProfileAbl(req, res) {
     }
 
     const result = await volunteerProfilesDao.confirmProfile(requestData);
+    writeLog(`${req.user.id} ${res.user.name}: user's ${idUser} volunteer profile set to ${req.body.decision}.`)
     res.json(result);
 }
 

@@ -12,7 +12,6 @@ async function createProfile(requestData) {
         "INSERT INTO volunteer (idVolunteer, enabled, category, description) VALUES (?, ?, ?, ?)",
         [idVolunteer, enabled, category, description]
     )
-    writeLog(`User ${idVolunteer} created a volunteer profile.`)
     return {status: 200, message: `Ucet volunteera byl vytvoren, ceka na schvaleni administratorem`}
 }
 
@@ -34,8 +33,6 @@ async function deleteProfile(requestData) {
         "UPDATE users SET role = ? WHERE id = ?",
         ["user", idUser]
     );
-
-    writeLog(`User with ID ${idUser} deleted the volunteer profile.`)
     return {status: 200, message: "Volunteer profile was deleted, you're now user"};
 }
 
@@ -61,7 +58,6 @@ async function confirmProfile(requestData) {
             "DELETE FROM volunteer WHERE idVolunteer = ?",
             [idUser]
         );
-        writeLog(`User's ${idUser} volunteer profile was declined.`)
         return {status: 200, message: "Volunteer profile was declined"};
     }
 }

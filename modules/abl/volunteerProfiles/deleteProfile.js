@@ -1,4 +1,6 @@
 const volunteerProfilesDao = require("../../dao/volunteerProfilesDao")
+const db = require("../../db")
+const writeLog = require("../../writeLog");
 
 async function deleteProfileAbl(req, res) {
 
@@ -16,6 +18,7 @@ async function deleteProfileAbl(req, res) {
     }
 
     const response = await volunteerProfilesDao.deleteProfile(requestData);
+    writeLog(`${req.user.id} ${req.user.name}: deleted a volunteer profile.`)
     res.json(response);
 }
 

@@ -68,6 +68,7 @@ async function updateRoleAbl(req, res) {
 
         //odeslani dat do userSettingsDao
         const result = await userSettingsDao.updateRole(updateData);
+        writeLog(`Administrator ${updateData.name} ${updateData.id}: updated the role to ${updateData.role} to ${updateData.userName} ${updateData.userId}`)
         res.json(result);
 
     } catch (error) {

@@ -21,9 +21,11 @@ async function planCalendarAbl(req, res) {
      if(!valid) {
          return res.status(400).json({error: "Invalid data", details: validate.errors});
      }
-     
+
     const idVolunteer = req.user.id;
     const idRequest = req.body.idRequest;
     const startDate = req.body.startDate;
     const finishDate = req.body.finishDate;
+
+    
 }
