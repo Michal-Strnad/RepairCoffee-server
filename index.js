@@ -49,7 +49,7 @@ app.use("/auth", require("./routes/auth")); //authentication route
 app.use("/userSettings", requireAuth, require("./routes/controller/userSettings")); //user settings route
 app.use("/repairRequests", requireAuth, require("./routes/controller/repairRequests")); //repair requests route
 app.use("volunteerProfiles", requireAuth, require("./routes/controller/volunteerProfiles")); //volunteer profiles route
-app.use("/category"), requireAuth, require(".routes/controller/category"); //category route
+app.use("/category", requireAuth, require("./routes/controller/category")); //category route
 app.use("/upload", requireAuth, require("./modules/uploadPicture")); //pro nahrani obrazku
 app.use("/uploads", express.static(path.join(__dirname, "uploads"))); //uploads route pro zobrazeni obrazku
 

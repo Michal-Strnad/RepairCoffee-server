@@ -1,5 +1,4 @@
 const categoryDao = require("../../dao/categoryDao");
-const db = require("../../db");
 
 async function getCategoriesAbl(req, res) {
 

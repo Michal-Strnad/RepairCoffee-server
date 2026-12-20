@@ -1,7 +1,7 @@
 const Ajv = require("ajv")
 const ajv = new Ajv();
 const db = require("../../db")
-const writeLog = require("../writeLog");
+const writeLog = require("../../writeLog");
 const categoryDao = require("../../dao/categoryDao");
 
 const requestSchema = {
