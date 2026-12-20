@@ -19,7 +19,17 @@ async function removeFromCalendar(requestData) {
 
 async function getCalendarData(requestData) {
     const [calendarData] = await db.promise().execute(
-        "SELECT * FROM calendar WHERE idVolunteer = ?",
+        `SELECT
+            c.idRequest,
+            c.idVolunteer,
+            c.startDate,
+            c.finishDate,
+            r.name,
+            r.category
+            FROM calendar AS c
+            JOIN repair_requests AS r
+            ON c.idRequest = r.id
+            WHERE r.idVolunteer = ?`,
         [requestData.idVolunteer]
     );
     return calendarData;
