@@ -37,6 +37,15 @@ async function createRequestAbl(req, res) {
     const phone = req.body.phone;
     const creationDate = new Date().toLocaleString("cs-CZ", { timeZone: "Europe/Prague" });
 
+    //check if category exists
+    const [existingCategory] = await db.promise().execute(
+        "SELECT id, category, description FROM category WHERE category = ?",
+        [category]
+    )
+    if(existingCategory.length === 0) {
+        return res.status(400).json({message: "Category doesn't exist"});
+    }
+
     const requestData = {
         idUser: idUser,
         userName: userName,

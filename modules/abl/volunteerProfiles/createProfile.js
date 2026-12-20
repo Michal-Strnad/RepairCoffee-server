@@ -23,7 +23,6 @@ async function createProfileAbl(req, res) {
         return res.status(400).json({error: "Invalid data", details: validate.errors});
     }
 
-
     //kontrola, zda jiz jsem volunteer
     const [existingVolunteer] = await db.promise().execute(
         "SELECT role FROM users WHERE id = ?",
@@ -31,6 +30,15 @@ async function createProfileAbl(req, res) {
     )
     if(existingVolunteer) {
         return res.status(400).json({message: "Jiz jste volunteer"});
+    }
+
+    //kontrola, zda existuje kategorie, do ktere se chci zaradit
+    const [existingCategory] = await db.promise().execute(
+        "SELECT id, category, description FROM category WHERE category = ?",
+        [category]
+    )
+    if(existingCategory.length === 0) {
+        return res.status(400).json({message: "Category doesn't exist"});
     }
 
     const requestData = {

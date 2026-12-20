@@ -58,6 +58,13 @@ async function updateRequest(requestData) {
         "UPDATE repair_requests SET idVolunteer = ?, requestStatus = ?, closeDate = ? WHERE id = ?",
         [requestData.idVolunteer, requestData.requestStatus, requestData.closeDate, requestData.idRequest]
     );
+    //pokud menim na status public, musim vymazat i zaznam z kalendare
+    if(requestData.requestStatus === "public") {
+        await db.promise().execute(
+            "DELETE FROM calendar WHERE idRequest = ?",
+            [requestData.idRequest]
+        )
+    }
     writeLog(`Request ${requestData.idRequest} was updated to ${requestData.requestStatus} by user with ID ${requestData.idVolunteer}`);
     return {status: 200, message: "Request was updated"}
 }
