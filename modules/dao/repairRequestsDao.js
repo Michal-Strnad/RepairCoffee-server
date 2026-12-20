@@ -5,9 +5,10 @@ async function createRequest(requestData) {
     const requestStatus = "public"; //default status
     const closeDate = "-"; //default closeDate - není uzavřený
     const idVolunteer = null; //default volunteer - není přiřazený
-    const [newRequest] = await db.promise().execute(
-        "INSERT INTO repair_requests (idUser, userName, idVolunteer, name, category, description, picture, email, phone, creationDate, requestStatus, closeDate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        [requestData.idUser, requestData.userName, idVolunteer, requestData.name, requestData.category, requestData.description, requestData.picture, requestData.email, requestData.phone, requestData.creationDate, requestStatus, closeDate]
+    const repairStatusDescription = requestData.repairStatusDescription; //status opravy
+    await db.promise().execute(
+        "INSERT INTO repair_requests (idUser, userName, idVolunteer, name, category, description, picture, email, phone, creationDate, requestStatus, closeDate, repairStatusDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        [requestData.idUser, requestData.userName, idVolunteer, requestData.name, requestData.category, requestData.description, requestData.picture, requestData.email, requestData.phone, requestData.creationDate, requestStatus, closeDate, repairStatusDescription]
     );
     return {status: 200, message: `Repair request ${requestData.name} has been created`};
 }

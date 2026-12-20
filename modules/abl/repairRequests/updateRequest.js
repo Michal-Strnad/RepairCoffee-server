@@ -9,8 +9,9 @@ const requestSchema = {
     properties: {
         idRequest: {type: "string"},
         requestStatus: {type: "string"},
+        repairStatusDescription: {type: "string"}
     },
-    required: ["idRequest", "requestStatus"]
+    required: ["idRequest", "requestStatus", "repairStatusDescription"]
 
 }
 const validate = ajv.compile(requestSchema)
@@ -28,6 +29,11 @@ async function updateRequestAbl(req, res) {
     const requestStatus = req.body.requestStatus;
     let idVolunteer = null
     let closeDate = '-';
+    
+    let repairStatusDescription = '-';
+    if(requestStatus !== "public") {
+        repairStatusDescription = req.body.repairStatusDescription;
+    }
 
     const [existingVolunteer] = await db.promise().execute(
         "SELECT id, name, role, email, picture, google_sub, user_password FROM users WHERE id = ?",
@@ -74,7 +80,8 @@ async function updateRequestAbl(req, res) {
         idRequest: idRequest,
         idVolunteer: idVolunteer,
         requestStatus: requestStatus,
-        closeDate: closeDate
+        closeDate: closeDate,
+        repairStatusDescription: repairStatusDescription
     }
 
     const result = await repairRequestsDao.updateRequest(requestData);
