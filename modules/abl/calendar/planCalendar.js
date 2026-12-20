@@ -1,6 +1,8 @@
-const Ajv = require("ajv")
+const Ajv = require("ajv");
 const ajv = new Ajv();
-const repairCalendarDao = require("../../dao/repairCalendarDao");
+const db = require("../../dao/calendarDao");
+const writeLog = require("../../writeLog");
+const calendarDao = require("../../dao/calendarDao");
 
 const requestSchema = {
     type: "object",
@@ -27,6 +29,36 @@ async function planCalendarAbl(req, res) {
     const startDate = req.body.startDate;
     const finishDate = req.body.finishDate;
 
+
+    //Kontrola, zda se cas neprekryva s jinym casem
+    async function isTimeSlotAvailable(startDate, finishDate) {
+        const [overlappingRows] = await db.promise().execute(
+            `SELECT * 
+             FROM calendar 
+             WHERE 
+                (startDate <= ? AND finishDate >= ?) OR
+                (startDate <= ? AND finishDate >= ?) OR
+                (startDate >= ? AND finishDate <= ?)`,
+            [finishDate, startDate, startDate, finishDate, startDate, finishDate]
+        );
+    
+        return overlappingRows.length === 0; // Pokud není žádný překryv, vrátí true
+    }
+    const isAvailable = await isTimeSlotAvailable(startDate, finishDate);
+    if (!isAvailable) {
+        return res.status(400).json({ message: "The selected time slot overlaps with an existing event." });
+    }
+    
+    const requestData = {
+        idRequest: idRequest,
+        idVolunteer: idVolunteer,
+        startDate: startDate,
+        finishDate: finishDate
+    }
+
+    const result = await calendarDao.planCalendar(requestData);
+    writeLog(`${req.user.id} ${req.user.name}: Planned the calendar event ${idRequest}`);
+    res.json(result);
     
 }
 

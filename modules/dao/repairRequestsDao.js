@@ -69,7 +69,7 @@ async function updateRequest(requestData) {
 }
 
 async function deleteRequest(requestData) {
-    db.promise().execute(
+    await db.promise().execute(
         "DELETE FROM repair_requests WHERE id = ?",
         [requestData.idRequest]
     );
