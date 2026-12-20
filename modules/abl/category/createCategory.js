@@ -52,7 +52,7 @@ async function createCategoryAbl(req, res) {
     }
 
     const result = await categoryDao.createCategory(requestData)
-    writeLog(`User ${req.user.id} ${req.user.name} Created the category ID ${category}`)
+    writeLog(`User ${req.user.id} ${req.user.name}: Created the category ID ${category}`)
     res.json(result);
 }
 

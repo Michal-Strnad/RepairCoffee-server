@@ -19,7 +19,7 @@ async function deleteProfile(requestData) {
     const idUser = requestData.id;
 
     //delete volunteer profile
-    db.promise().execute(
+    await db.promise().execute(
         "DELETE FROM volunteer WHERE idVolunteer = ?",
         [idUser]
     );

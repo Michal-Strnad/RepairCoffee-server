@@ -8,8 +8,8 @@ const requestSchema = {
     type: "object",
     properties: {
         idRequest: {type: "string"},
-        startDate: {type: "string"},
-        finishDate: {type: "string"}
+        startDate: {type: "string", format: "date-time"},
+        finishDate: {type: "string", format: "date-time"}
     },
     required: ["idRequest", "startDate", "finishDate"]
 
@@ -32,6 +32,11 @@ async function planCalendarAbl(req, res) {
         [req.user.id]
     )
     const idVolunteer = existingVolunteer[0].id;
+
+    //Kontrola, zda je pocatectni datum nizsi nez konecne datum
+    if (new Date(startDate) >= new Date(finishDate)) {
+        return res.status(400).json({ message: "Start date must be earlier than finish date" });
+    }
 
     //Kontrola, zda se cas neprekryva s jinym casem
     async function isTimeSlotAvailable(startDate, finishDate) {
