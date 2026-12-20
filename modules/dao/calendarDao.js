@@ -17,7 +17,16 @@ async function removeFromCalendar(requestData) {
     return {status: 200, message: "Request was deleted from the Calendar"};
 }
 
+async function getCalendarData(requestData) {
+    const [calendarData] = await db.promise().execute(
+        "SELECT * FROM calendar WHERE idVolunteer = ?",
+        [requestData.idVolunteer]
+    );
+    return calendarData;
+}
+
 module.exports = {
     planCalendar,
-    removeFromCalendar
+    removeFromCalendar,
+    getCalendarData
 }

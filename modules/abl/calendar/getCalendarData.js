@@ -1,11 +1,21 @@
-const Ajv = require("ajv");
-const ajv = new Ajv();
 const db = require("../../dao/calendarDao");
 const writeLog = require("../../writeLog");
 const calendarDao = require("../../dao/calendarDao");
 
 async function getCalendarAbl(req, res) {
 
+    const[existingVolunteer] = await db.promise().execute(
+            "SELECT * FROM volunteer WHERE = idVolunteer",
+            [req.user.id]
+        )
+    const idVolunteer = existingVolunteer[0].id;
+
+    const requestData = {
+        idVolunteer: idVolunteer
+    }
+
+    const result = await calendarDao.getCalendar(requestData);
+    res.json(result);
     
 }
 
