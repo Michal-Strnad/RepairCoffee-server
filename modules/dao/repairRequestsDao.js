@@ -5,10 +5,11 @@ async function createRequest(requestData) {
     const requestStatus = "public"; //default status
     const closeDate = "-"; //default closeDate - není uzavřený
     const idVolunteer = null; //default volunteer - není přiřazený
-    const repairStatusDescription = requestData.description; //status opravy
+    const nameVolunteer = null; //defualt volunteer - není přiřazený
+    const repairStatusDescription = null; //status opravy
     await db.promise().execute(
-        "INSERT INTO repair_requests (idUser, userName, idVolunteer, name, category, description, picture, email, phone, creationDate, requestStatus, closeDate, repairStatusDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        [requestData.idUser, requestData.userName, idVolunteer, requestData.name, requestData.category, requestData.description, requestData.picture, requestData.email, requestData.phone, requestData.creationDate, requestStatus, closeDate, repairStatusDescription]
+        "INSERT INTO repair_requests (idUser, userName, idVolunteer, nameVolunteer, name, category, description, picture, email, phone, creationDate, requestStatus, closeDate, repairStatusDescription) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        [requestData.idUser, requestData.userName, idVolunteer, nameVolunteer, requestData.name, requestData.category, requestData.description, requestData.picture, requestData.email, requestData.phone, requestData.creationDate, requestStatus, closeDate, repairStatusDescription]
     );
     return {status: 200, message: `Repair request ${requestData.name} has been created`};
 }
@@ -55,8 +56,8 @@ async function getRequests(requestData) {
 
 async function updateRequest(requestData) {
     await db.promise().execute(
-        "UPDATE repair_requests SET idVolunteer = ?, requestStatus = ?, closeDate = ? WHERE id = ?",
-        [requestData.idVolunteer, requestData.requestStatus, requestData.closeDate, requestData.idRequest]
+        "UPDATE repair_requests SET idVolunteer = ?, nameVolunteer, requestStatus = ?, closeDate = ? WHERE id = ?",
+        [requestData.idVolunteer, requestData.nameVolunteer, requestData.requestStatus, requestData.closeDate, requestData.idRequest]
     );
     //pokud menim na status public, musim vymazat i zaznam z kalendare
     if(requestData.requestStatus === "public") {

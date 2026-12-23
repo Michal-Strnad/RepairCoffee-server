@@ -25,13 +25,17 @@ async function updateRequestAbl(req, res) {
     }
 
     const idUser = req.user.id;
+    const nameUser = req.user.name;
     const idRequest = req.body.idRequest;
     const requestStatus = req.body.requestStatus;
     let idVolunteer = null
+    let nameVolunteer = null;
     let closeDate = '-';
-
     let repairStatusDescription = '-';
+
     if(requestStatus !== "public") {
+        idVolunteer = idUser
+        nameVolunteer = nameUser
         repairStatusDescription = req.body.repairStatusDescription;
     }
 
@@ -70,15 +74,12 @@ async function updateRequestAbl(req, res) {
     if(requestStatus === 'closed') {
         closeDate = new Date().toLocaleString("cs-CZ", { timeZone: "Europe/Prague" });
     }
-    //pokud neni pozadovany status public, idVolunteer je vzdy prirazeno
-    if(requestStatus !== 'public') {
-        idVolunteer = idUser
-    }
 
 
     const requestData = {
         idRequest: idRequest,
         idVolunteer: idVolunteer,
+        nameVolunteer: nameVolunteer,
         requestStatus: requestStatus,
         closeDate: closeDate,
         repairStatusDescription: repairStatusDescription
