@@ -2,7 +2,7 @@ const Ajv = require("ajv");
 const addFormats = require("ajv-formats");
 const ajv = new Ajv();
 addFormats(ajv)
-const db = require("../../dao/calendarDao");
+const db = require("../../db");
 const writeLog = require("../../writeLog");
 const calendarDao = require("../../dao/calendarDao");
 

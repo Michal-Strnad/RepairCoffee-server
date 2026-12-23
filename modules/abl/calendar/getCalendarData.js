@@ -1,4 +1,4 @@
-const db = require("../../dao/calendarDao");
+const db = require("../../db");
 const writeLog = require("../../writeLog");
 const calendarDao = require("../../dao/calendarDao");
 

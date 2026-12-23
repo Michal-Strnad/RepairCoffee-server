@@ -1,6 +1,7 @@
 const mysql = require('mysql2');
 
 const db = mysql.createPool({
+    allowPublicKeyRetrieval: true,
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
