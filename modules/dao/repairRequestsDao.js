@@ -56,7 +56,7 @@ async function getRequests(requestData) {
 
 async function updateRequest(requestData) {
     await db.promise().execute(
-        "UPDATE repair_requests SET idVolunteer = ?, nameVolunteer, requestStatus = ?, closeDate = ? WHERE id = ?",
+        "UPDATE repair_requests SET idVolunteer = ?, nameVolunteer = ?, requestStatus = ?, closeDate = ? WHERE id = ?",
         [requestData.idVolunteer, requestData.nameVolunteer, requestData.requestStatus, requestData.closeDate, requestData.idRequest]
     );
     //pokud menim na status public, musim vymazat i zaznam z kalendare
