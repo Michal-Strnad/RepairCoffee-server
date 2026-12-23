@@ -29,7 +29,7 @@ async function updateRequestAbl(req, res) {
     const requestStatus = req.body.requestStatus;
     let idVolunteer = null
     let closeDate = '-';
-    
+
     let repairStatusDescription = '-';
     if(requestStatus !== "public") {
         repairStatusDescription = req.body.repairStatusDescription;
@@ -85,7 +85,7 @@ async function updateRequestAbl(req, res) {
     }
 
     const result = await repairRequestsDao.updateRequest(requestData);
-    writeLog(`${req.user.id} ${res.user.name}: Request ${idRequest} was updated to ${requestStatus}`);
+    writeLog(`${req.user.id} ${req.user.name}: Request ${idRequest} was updated to ${requestStatus}`);
     res.json(result);
 
 }

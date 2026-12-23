@@ -30,14 +30,14 @@ async function createProfileAbl(req, res) {
         "SELECT role FROM users WHERE id = ?",
         [req.user.id]
     )
-    if(existingVolunteer) {
+    if(existingVolunteer[0].role === "volunteer" || existingVolunteer[0].role === "admin") {
         return res.status(400).json({message: "Jiz jste volunteer"});
     }
 
     //kontrola, zda existuje kategorie, do ktere se chci zaradit
     const [existingCategory] = await db.promise().execute(
         "SELECT id, category, description FROM category WHERE category = ?",
-        [category]
+        [req.body.category]
     )
     if(existingCategory.length === 0) {
         return res.status(400).json({message: "Category doesn't exist"});

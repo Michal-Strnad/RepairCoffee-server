@@ -60,7 +60,7 @@ async function deleteRequestAbl(req, res) {
     }
         
     const result = await repairRequestsDao.deleteRequest(requestData);
-    writeLog(`${req.user.id} ${res.user.name}: deleted the request ${idRequest}.`)
+    writeLog(`${req.user.id} ${req.user.name}: deleted the request ${idRequest}.`)
     res.json(result);
 
 }

@@ -10,7 +10,7 @@ const requestSchema = {
         idUser: {type: "string"},
         decision: {type: "boolean"}
     },
-    required: ["idUser", "enabled"]
+    required: ["idUser", "decision"]
 }
 
 const validate = ajv.compile(requestSchema);
@@ -50,11 +50,11 @@ async function confirmProfileAbl(req, res) {
 
     const requestData = {
         idUser: req.body.idUser, //zadajici uzivatel
-        enabled: req.body.decision //true or false
+        decision: req.body.decision //true or false
     }
 
     const result = await volunteerProfilesDao.confirmProfile(requestData);
-    writeLog(`${req.user.id} ${res.user.name}: user's ${idUser} volunteer profile set to ${req.body.decision}.`)
+    writeLog(`${req.user.id} ${req.user.name}: user's ${req.body.idUser} volunteer profile set to ${req.body.decision}.`)
     res.json(result);
 }
 

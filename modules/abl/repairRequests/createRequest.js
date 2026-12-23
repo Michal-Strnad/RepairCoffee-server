@@ -59,7 +59,7 @@ async function createRequestAbl(req, res) {
     }
 
     const result = await repairRequestsDao.createRequest(requestData);
-    writeLog(`${req.user.id} ${res.user.name}: created a repair request ${name}`);
+    writeLog(`${req.user.id} ${req.user.name}: created a repair request ${name}`);
     res.json(result);
     
 }

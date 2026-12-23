@@ -17,7 +17,7 @@ async function getCalendarAbl(req, res) {
         idVolunteer: idVolunteer
     }
 
-    const result = await calendarDao.getCalendar(requestData);
+    const result = await calendarDao.getCalendarData(requestData);
     res.json(result);
     
 }
