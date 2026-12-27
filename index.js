@@ -21,7 +21,10 @@ const allowedOrigins = [
   'http://localhost:3000',
   'http://localhost:5173',
   'http://192.168.1.2:5173',
-  'http://90.179.2.246:5173'
+  'http://90.179.2.246:5173',
+  'http://192.168.1.2:80',
+  'http://90.179.2.246:80',
+  'http://repaircoffee.fun'
 ]
 app.use(cors({
     origin: process.env.REACT_URL || allowedOrigins, //Povoleni pristupu z reactu (zablokovane jsou vsechny ostatni pristupy, takze node je plne oddelen od zbytku site)
@@ -51,6 +54,7 @@ app.use("/repairRequests", requireAuth, require("./routes/controller/repairReque
 app.use("/volunteerProfiles", requireAuth, require("./routes/controller/volunteerProfiles")); //volunteer profiles route
 app.use("/calendar", requireAuth, require("./routes/controller/calendar")) //calendar route
 app.use("/category", requireAuth, require("./routes/controller/category")); //category route
+app.use("/log", requireAuth, require("./routes/controller/log")); //audit log route
 app.use("/upload", requireAuth, require("./modules/uploadPicture")); //pro nahrani obrazku
 app.use("/uploads", express.static(path.join(__dirname, "uploads"))); //uploads route pro zobrazeni obrazku
 

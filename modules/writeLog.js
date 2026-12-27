@@ -1,4 +1,10 @@
-const fs = require('fs')
+const logDao = require("./dao/logDao");
+
+async function writeLog(message) {
+    await logDao.newRecord(message);
+}
+
+/*const fs = require('fs')
 const path = require('path');
 
 const currentDate = new Date().toISOString().slice(0,10);
@@ -17,6 +23,6 @@ function writeLog(message) {
             console.error("Error with log recording - Aborting...")
         }
     })
-}
+}*/
 
 module.exports = writeLog;

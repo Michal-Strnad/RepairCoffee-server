@@ -30,7 +30,7 @@ async function planCalendarAbl(req, res) {
     const startDate = req.body.startDate;
     const finishDate = req.body.finishDate;
     const[existingVolunteer] = await db.promise().execute(
-        "SELECT * FROM volunteer WHERE = idVolunteer",
+        "SELECT * FROM volunteer WHERE idVolunteer = ?",
         [req.user.id]
     )
     const idVolunteer = existingVolunteer[0].id;
