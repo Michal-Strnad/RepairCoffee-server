@@ -14,6 +14,8 @@ const PORT = process.env.PORT || 5000;
 
 const app = express();
 
+app.set('trust proxy', 1); // one proxy (Nginx) in front
+
 //middleware pro parsovani JSON requestu
 app.use(express.json());
 //middleware pro povoleni CORS
@@ -24,7 +26,8 @@ const allowedOrigins = [
   'http://90.179.2.246:5173',
   'http://192.168.1.2:80',
   'http://90.179.2.246:80',
-  'http://repaircoffee.fun'
+  'http://repaircoffee.fun',
+  'https://repaircoffee.fun'
 ]
 app.use(cors({
     origin: process.env.REACT_URL || allowedOrigins, //Povoleni pristupu z reactu (zablokovane jsou vsechny ostatni pristupy, takze node je plne oddelen od zbytku site)
