@@ -26,7 +26,7 @@ async function removeFromCalendarAbl(req, res) {
 
     //Kontrola, zda request existuje
     const[existingDate] = await db.promise().execute(
-        "SELECT * FROM calendar WHERE = ?",
+        "SELECT * FROM calendar WHERE idRequest = ?",
         [idRequest]
     )
     if(existingDate.length === 0) {
@@ -37,7 +37,7 @@ async function removeFromCalendarAbl(req, res) {
     const date = existingDate[0];
 
     const[existingVolunteer] = await db.promise().execute(
-        "SELECT * FROM volunteer WHERE = idVolunteer",
+        "SELECT * FROM volunteer WHERE idVolunteer = ?",
         [req.user.id]
     )
     const idVolunteer = existingVolunteer[0].id;

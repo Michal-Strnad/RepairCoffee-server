@@ -6,7 +6,7 @@ async function planCalendar(requestData) {
         [requestData.idRequest, requestData.idVolunteer, requestData.startDate, requestData.finishDate]
     );
     
-    res.status(200).json({ message: "Event added successfully." });
+    return {status: 200, message: "Event added successfully." };
 }
 
 async function removeFromCalendar(requestData) {

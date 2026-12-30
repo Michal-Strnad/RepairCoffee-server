@@ -12,7 +12,6 @@ const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 router.post("/google", async (req, res) => {
     //Vezmu si credential (dlouhy string) z requestu
     const { credential } = req.body;
-    writeLog(`Google login request received`);
 
     try {
         //Overeni tokenu (credential) u Google
@@ -83,7 +82,6 @@ router.post("/google", async (req, res) => {
 //email login route
 router.post("/email", async (req, res) => {
     const { email, password } = req.body;
-    writeLog("Email login request received");
 
     try {
         //Kontrola, zda uzivatel s danym emailem existuje v databazi
